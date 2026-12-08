@@ -14,10 +14,10 @@ export const siteConfig = {
     { label: "Treinos", href: "/treinos" },
   ],
   footerLinks: [
-    { label: "Treinos", href: "/treinos" },
-    { label: "Ranking", href: "/ranking" },
-    { label: "Termos de uso", href: "#" },
-    { label: "Privacidade", href: "#" },
+    { label: "Treinos", href: "/treinos", newTab: false },
+    { label: "Ranking", href: "/ranking", newTab: false },
+    { label: "Termos de uso", href: "/termos-de-uso", newTab: true },
+    { label: "Privacidade", href: "/politica-de-privacidade", newTab: true },
   ],
 } as const;
 
