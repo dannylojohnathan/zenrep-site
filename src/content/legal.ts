@@ -158,8 +158,8 @@ export const termsOfUseContent: LegalDocumentContent = {
 export const privacyPolicyContent: LegalDocumentContent = {
   eyebrow: "documento legal",
   title: "Política de Privacidade",
-  lastUpdated: LAST_UPDATED,
-  version: VERSION,
+  lastUpdated: "Dezembro de 2026",
+  version: "Versão 1.1 · Dezembro 2026",
   intro: [{ kind: "paragraph", text: LGPD_REFERENCE }],
   sections: [
     {
@@ -196,27 +196,9 @@ export const privacyPolicyContent: LegalDocumentContent = {
               text: "a) Dados de Identificação (Obrigatório)"
             },
             { kind: "list", items: ["Nome completo", "Endereço de email"] },
-            {
-              kind: "paragraph",
-              text: "b) Dados de Saúde (Sensível — Consentimento Explícito Obrigatório)"
-            },
-            {
-              kind: "paragraph",
-              text: 'Conforme Lei Geral de Proteção de Dados (LGPD, art. 11), os seguintes dados de saúde são considerados "sensíveis" e requerem consentimento explícito e específico:'
-            },
-            {
-              kind: "list",
-              items: [
-                "Informações sobre limitações físicas (lesões, inflamações, restrições articulares).",
-                "Condições médicas que podem afetar o exercício (asma, hipertensão, diabetes, etc.).",
-                "Histórico de cirurgias ou procedimentos médicos.",
-                "Medicações em uso.",
-                "Alergias relevantes para a prática de exercícios."
-              ]
-            },
-            { kind: "paragraph", text: "c) Dados Físicos (Não-Sensível)" },
+            { kind: "paragraph", text: "b) Dados Físicos" },
             { kind: "list", items: ["Altura (em cm).", "Peso (em kg)."] },
-            { kind: "paragraph", text: "d) Dados de Uso da Plataforma" },
+            { kind: "paragraph", text: "c) Dados de Uso da Plataforma" },
             {
               kind: "list",
               items: [
@@ -225,6 +207,10 @@ export const privacyPolicyContent: LegalDocumentContent = {
                 "Preferências de treino.",
                 "Data e hora de acesso."
               ]
+            },
+            {
+              kind: "note",
+              text: "A ZENREP não coleta dados de saúde, como lesões, condições médicas, histórico de cirurgias, medicações em uso ou alergias."
             }
           ]
         },
@@ -242,14 +228,6 @@ export const privacyPolicyContent: LegalDocumentContent = {
               items: [
                 "Consentimento informado para criação de conta.",
                 "Execução de contrato de prestação de serviço."
-              ]
-            },
-            { kind: "paragraph", text: "Dados de Saúde (Sensíveis)" },
-            {
-              kind: "list",
-              items: [
-                "Consentimento explícito e específico (Art. 11, LGPD).",
-                "Processamento para proteção à saúde do titular."
               ]
             },
             { kind: "paragraph", text: "Dados Físicos e de Uso" },
@@ -274,18 +252,13 @@ export const privacyPolicyContent: LegalDocumentContent = {
               kind: "list",
               items: [
                 "Criar e manter sua conta na plataforma.",
-                "Personalizar programas de treino conforme seu perfil físico e limitações.",
-                "Adaptabilidade de treinos com base em dados de saúde.",
+                "Personalizar programas de treino conforme seu perfil físico.",
                 "Acompanhar seu progresso.",
                 "Enviar notificações sobre treinos e atualizações.",
                 "Melhorar algoritmos de recomendação.",
                 "Cumprir obrigações legais e regulatórias.",
                 "Responder a solicitações de suporte."
               ]
-            },
-            {
-              kind: "note",
-              text: "IMPORTANTE: Sua saúde é prioridade. Os dados de saúde nunca serão compartilhados com terceiros sem seu consentimento explícito e, mesmo assim, apenas para fins de pesquisa anônima (se consentido)."
             }
           ]
         },
@@ -339,7 +312,6 @@ export const privacyPolicyContent: LegalDocumentContent = {
               kind: "list",
               items: [
                 "Criptografia de dados em trânsito (HTTPS/TLS 1.2 ou superior).",
-                "Criptografia de dados sensíveis em repouso.",
                 "Autenticação de dois fatores (2FA) opcional.",
                 "Firewalls e sistemas de detecção de intrusão."
               ]
@@ -372,7 +344,6 @@ export const privacyPolicyContent: LegalDocumentContent = {
               kind: "list",
               items: [
                 "Dados de Identificação: enquanto sua conta estiver ativa + 12 meses após encerramento (para conformidade fiscal).",
-                "Dados de Saúde: enquanto sua conta estiver ativa; deletados em até 30 dias após encerramento.",
                 "Dados de Uso: enquanto sua conta estiver ativa; agregados e anonimizados após 12 meses.",
                 "Registros de Consentimento: mantidos conforme exigido por lei (até 5 anos)."
               ]
@@ -385,29 +356,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
         },
         {
           id: "2-8",
-          heading: "2.8. Consentimento para Dados Sensíveis",
-          blocks: [
-            {
-              kind: "paragraph",
-              text: 'Conforme LGPD (Art. 11), dados de saúde são "sensíveis" e requerem consentimento explícito e específico. Você fornecerá consentimento separado durante o cadastro ao preencher informações sobre:'
-            },
-            {
-              kind: "list",
-              items: [
-                "Limitações físicas.",
-                "Condições médicas.",
-                "Histórico de lesões."
-              ]
-            },
-            {
-              kind: "paragraph",
-              text: "O consentimento pode ser revogado a qualquer momento nas configurações de privacidade. Ao revogar, seus dados de saúde serão deletados, podendo afetar a personalização dos treinos."
-            }
-          ]
-        },
-        {
-          id: "2-9",
-          heading: "2.9. Cookies e Tecnologias de Rastreamento",
+          heading: "2.8. Cookies e Tecnologias de Rastreamento",
           blocks: [
             { kind: "paragraph", text: "Usamos cookies para:" },
             {
@@ -570,7 +519,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
                 "1. Finalidade — dados processados para finalidade específica, explícita e legítima informada no momento da coleta.",
                 "2. Adequação — compatibilidade entre finalidade comunicada e práticas de tratamento.",
                 "3. Necessidade — limitação ao mínimo indispensável para atingir a finalidade.",
-                "4. Consentimento — consentimento livre, informado e específico, especialmente para dados sensíveis.",
+                "4. Consentimento — consentimento livre, informado e específico.",
                 "5. Acesso — titulares têm acesso facilitado a informações sobre o processamento.",
                 "6. Integridade — proteção contra acessos não autorizados ou situações acidentais.",
                 "7. Não Discriminação — proibição de discriminação baseada em processamento de dados.",
@@ -583,17 +532,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
         },
         {
           id: "4-2",
-          heading: "4.2. Avaliação de Impacto (AIPD)",
-          blocks: [
-            {
-              kind: "paragraph",
-              text: "A ZENREP realizou Análise de Impacto à Proteção de Dados considerando o processamento de dados sensíveis de saúde. Implementou medidas de mitigação de riscos conforme Art. 38 da LGPD."
-            }
-          ]
-        },
-        {
-          id: "4-3",
-          heading: "4.3. Processamento Terceirizado",
+          heading: "4.2. Processamento Terceirizado",
           blocks: [
             {
               kind: "paragraph",
@@ -612,8 +551,8 @@ export const privacyPolicyContent: LegalDocumentContent = {
           ]
         },
         {
-          id: "4-4",
-          heading: "4.4. Notificação de Incidentes",
+          id: "4-3",
+          heading: "4.3. Notificação de Incidentes",
           blocks: [
             {
               kind: "paragraph",
@@ -630,8 +569,8 @@ export const privacyPolicyContent: LegalDocumentContent = {
           ]
         },
         {
-          id: "4-5",
-          heading: "4.5. Jurisdição e Legislação Aplicável",
+          id: "4-4",
+          heading: "4.4. Jurisdição e Legislação Aplicável",
           blocks: [
             {
               kind: "paragraph",
