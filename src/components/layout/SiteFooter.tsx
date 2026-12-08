@@ -16,6 +16,7 @@ export function SiteFooter() {
             <Link
               key={footerLink.label}
               href={footerLink.href}
+              target={footerLink.newTab ? "_blank" : undefined}
               className="py-1.5 text-[15px] font-medium text-content-soft no-underline hover:text-content"
             >
               {footerLink.label}
