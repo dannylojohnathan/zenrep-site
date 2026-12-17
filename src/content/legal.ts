@@ -3,7 +3,7 @@
  * estruturado a partir de `zenrep_Termos_Uso_Privacidade_LGPD`.
  *
  * Apenas dados — o `.tsx` apenas desenha a partir deste modelo. Campos de
- * contato/identificação ainda não definidos estão marcados com `[A PREENCHER]`.
+ * contato/identificação ainda não definidos devem ser marcados com `[A PREENCHER]`.
  */
 
 export type LegalBlock =
@@ -173,11 +173,12 @@ export const privacyPolicyContent: LegalDocumentContent = {
             {
               kind: "list",
               items: [
-                "Controlador de Dados: ZENREP",
-                "CNPJ: [A PREENCHER]",
-                "Endereço: [A PREENCHER]",
+                "Controlador de Dados: ZENREP, operada por Francielly Luanne de Sousa Bernardino",
+                "Representante Legal: Francielly Luanne de Sousa Bernardino",
+                "CNPJ: 70.416.723/0001-51",
+                "Endereço: Rua Erminio Ramberto Pires Torres, Novo Horizonte, CEP 58740-759",
                 "Email de Contato: contato@zenrep.com.br",
-                "Encarregado de Proteção de Dados (DPO): [A PREENCHER]",
+                "Encarregado de Proteção de Dados (DPO): Francielly Luanne de Sousa Bernardino",
                 "Email do DPO: dpo@zenrep.com.br"
               ]
             }
