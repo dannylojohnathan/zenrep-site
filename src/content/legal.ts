@@ -196,7 +196,15 @@ export const privacyPolicyContent: LegalDocumentContent = {
               kind: "paragraph",
               text: "a) Dados de Identificação (Obrigatório)"
             },
-            { kind: "list", items: ["Nome completo", "Endereço de email"] },
+            {
+              kind: "list",
+              items: [
+                "Nome completo",
+                "Endereço de email",
+                "Foto de perfil.",
+                "Dados de login com Google ou Apple, quando você optar por esse método."
+              ]
+            },
             { kind: "paragraph", text: "b) Dados Físicos" },
             { kind: "list", items: ["Altura (em cm).", "Peso (em kg)."] },
             { kind: "paragraph", text: "c) Dados de Uso da Plataforma" },
@@ -206,8 +214,15 @@ export const privacyPolicyContent: LegalDocumentContent = {
                 "Histórico de treinos realizados.",
                 "Progresso e resultados.",
                 "Preferências de treino.",
+                "Capas de treino escolhidas.",
+                "Localização do check-in, incluindo cidade e estado.",
+                "Identificador do aparelho, para envio de notificações.",
                 "Data e hora de acesso."
               ]
+            },
+            {
+              kind: "paragraph",
+              text: "d) Dados Públicos. Seu perfil, os treinos que você publicar e sua atividade ficam visíveis para seus seguidores na plataforma."
             },
             {
               kind: "note",
@@ -274,14 +289,15 @@ export const privacyPolicyContent: LegalDocumentContent = {
             { kind: "paragraph", text: "Prestadores de Serviço Terceirizados" },
             {
               kind: "paragraph",
-              text: "Somente se você consentir e apenas para os fins específicos. Exemplos:"
+              text: "Somente para os fins específicos de cada serviço. Exemplos:"
             },
             {
               kind: "list",
               items: [
-                "Plataforma de pagamento (para processamento de assinatura).",
-                "Serviço de armazenamento em nuvem.",
-                "Ferramentas de análise (dados agregados e anônimos)."
+                "Serviços de hospedagem e armazenamento em nuvem.",
+                "Serviço de envio de e-mails.",
+                "Google (Firebase e Google Analytics), para análise de uso. O Google Analytics só é ativado depois que você aceita o uso de cookies de análise, e o identificador da sua conta é enviado a ele nesse caso.",
+                "Apple, para login com Apple e envio de notificações."
               ]
             },
             { kind: "paragraph", text: "Autoridades Legais" },
@@ -313,7 +329,6 @@ export const privacyPolicyContent: LegalDocumentContent = {
               kind: "list",
               items: [
                 "Criptografia de dados em trânsito (HTTPS/TLS 1.2 ou superior).",
-                "Autenticação de dois fatores (2FA) opcional.",
                 "Firewalls e sistemas de detecção de intrusão."
               ]
             },
@@ -344,9 +359,10 @@ export const privacyPolicyContent: LegalDocumentContent = {
             {
               kind: "list",
               items: [
-                "Dados de Identificação: enquanto sua conta estiver ativa + 12 meses após encerramento (para conformidade fiscal).",
-                "Dados de Uso: enquanto sua conta estiver ativa; agregados e anonimizados após 12 meses.",
-                "Registros de Consentimento: mantidos conforme exigido por lei (até 5 anos)."
+                "Dados da conta: enquanto sua conta estiver ativa. Ao excluir a conta, os dados são apagados na hora, exceto os casos listados abaixo.",
+                "Dados de Uso: enquanto sua conta estiver ativa.",
+                "Registros de Consentimento: mantidos conforme exigido por lei (até 5 anos).",
+                "Cópias de segurança (backups): podem manter dados excluídos por um prazo limitado, até serem substituídas. [A CONFIRMAR: prazo de rotação dos backups]"
               ]
             },
             {
@@ -365,12 +381,12 @@ export const privacyPolicyContent: LegalDocumentContent = {
               items: [
                 "Manter você conectado.",
                 "Recordar suas preferências.",
-                "Analisar uso da plataforma (dados agregados e anônimos)."
+                "Analisar uso da plataforma, por meio do Google Analytics, somente após seu aceite. O identificador da sua conta é enviado ao Google nesse caso."
               ]
             },
             {
               kind: "paragraph",
-              text: "Você pode desabilitar cookies nas configurações do navegador, mas isso pode afetar a funcionalidade da plataforma."
+              text: "Você pode desligar a análise a qualquer momento em Configurações → Privacidade no app. Também pode desabilitar cookies nas configurações do navegador, mas isso pode afetar a funcionalidade da plataforma."
             }
           ]
         }
@@ -430,7 +446,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
           blocks: [
             {
               kind: "paragraph",
-              text: "Você pode solicitar a exclusão de seus dados em qualquer momento, exceto:"
+              text: "Você pode solicitar a exclusão de seus dados em qualquer momento, pelo caminho Configurações → Excluir conta no app. Mantemos apenas:"
             },
             {
               kind: "list",
@@ -605,7 +621,6 @@ export const privacyPolicyContent: LegalDocumentContent = {
               kind: "list",
               items: [
                 "Email: suporte@zenrep.com.br",
-                "Chat: disponível dentro da plataforma.",
                 "Horário: Segunda a Sexta, 9h às 18h (Brasília)."
               ]
             }
