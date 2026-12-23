@@ -146,7 +146,7 @@ T6 → T8
 
 **Done when**:
 
-- [ ] Cobre Política AC 1 e 3
+- [x] Cobre Política AC 1 e 3
 
 **Tests**: unit
 **Gate**: quick
