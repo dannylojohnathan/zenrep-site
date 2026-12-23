@@ -1,7 +1,7 @@
 # Analytics com consentimento — Tasks
 
 **Design**: `.specs/features/analytics-consentimento/design.md`
-**Status**: Approved
+**Status**: Done
 
 ## Test Coverage Matrix
 

@@ -61,7 +61,8 @@ Lê as `NEXT_PUBLIC_FIREBASE_*` por nome literal (o Next só embute assim). Devo
 ### analyticsClient — `src/lib/analytics/client.ts`
 Único importador de `firebase/*`.
 - `enable(): Promise<boolean>` — `isSupported()`, `initializeAnalytics` uma vez com `send_page_view: false`, `cookie_domain: "none"`, `cookie_expires` de 12 meses, `allow_google_signals: false`, `allow_ad_personalization_signals: false`; `setAnalyticsCollectionEnabled(true)`.
-- `disable()` — desliga a coleta, apaga `_ga*` do host e a instalação do Firebase. Sem SDK carregado, só apaga cookies.
+- `setPage()` — define `page_location` e `page_referrer` sem query string, exceto `utm_*`, por `setDefaultEventParameters`. Vale para todo evento, inclusive os automáticos, e é aplicado antes de iniciar o SDK.
+- `disable()` — desliga a coleta, apaga `_ga*` do host e a instalação do Firebase. A exclusão espera o registro pedido ao ligar, sem pedir token novo (outra aba pode já ter apagado). Sem SDK ou sem conexão, limpa os registros do IndexedDB do Firebase, sem excluir o banco (a exclusão ficaria presa enquanto uma aba o usa) e sem criá-lo.
 - `log(event)` — ignorado se desligado.
 - Contador de geração: um `enable` que termina depois de um `disable` não liga nada.
 
@@ -88,6 +89,7 @@ type AnalyticsEvent =
 | Cookie ilegível | Tratado como sem escolha | Vê o aviso |
 | Navegador bloqueia cookies | Escolha em memória | Aviso volta na próxima visita |
 | Revogação com `enable` em voo | Geração descarta o resultado | Nada é enviado |
+| Revogação sem conexão | Apaga o identificador local; não há nova tentativa no servidor | Nada muda |
 
 ## Risks & Concerns
 
@@ -98,7 +100,7 @@ type AnalyticsEvent =
 | `deleteInstallations` faz uma requisição ao Google durante a revogação | `src/lib/analytics/client.ts` | Exceção à regra de zero requisições | É o pedido de apagar o identificador; só ocorre se o SDK já rodou |
 | Fluxo web compartilhado com o app | Console GA4 | `page_view` duplicado se a medição por histórico estiver ligada | README manda desligar, como no runbook do zenrep-web |
 | Medição otimizada envia rolagem e cliques de saída sozinha | Console GA4 | Mais dados que os três eventos | A política descreve; desligável no console |
-| Parâmetros do endereço podem levar dado pessoal | `AnalyticsBridge` | Vazamento no `page_location` | Só `utm_*` seguem |
+| Parâmetros do endereço podem levar dado pessoal | `src/lib/analytics/client.ts` | Vazamento no `page_location` | Só `utm_*` seguem |
 
 ## Tech Decisions
 

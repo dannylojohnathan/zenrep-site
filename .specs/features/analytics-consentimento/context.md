@@ -2,7 +2,7 @@
 
 **Gathered:** 2026-12-23
 **Spec:** `.specs/features/analytics-consentimento/spec.md`
-**Status:** Spec e design aprovados
+**Status:** Implementada e verificada
 
 ## Feature Boundary
 

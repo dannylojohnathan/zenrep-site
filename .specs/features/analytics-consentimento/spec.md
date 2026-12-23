@@ -111,18 +111,18 @@ O site www.zenrep.com.br não mede visitas nem cliques que levam ao app. O app w
 
 | Requirement ID | Story | Phase | Status |
 | -------------- | ----- | ----- | ------ |
-| CNS-01 | P1: Escolher (AC 1-4, 10-11) | Design | Pending |
-| CNS-02 | P1: Escolher (AC 5-9) | Design | Pending |
-| ANL-01 | P1: Medir (AC 1-3, 6-11) | Design | Pending |
-| ANL-02 | P1: Medir (AC 4-5) | Design | Pending |
-| POL-01 | P1: Política (AC 1-3) | Design | Pending |
+| CNS-01 | P1: Escolher (AC 1-4, 10-11) | Execute | Verified |
+| CNS-02 | P1: Escolher (AC 5-9) | Execute | Verified |
+| ANL-01 | P1: Medir (AC 1-3, 6-11) | Execute | Verified |
+| ANL-02 | P1: Medir (AC 4-5) | Execute | Verified |
+| POL-01 | P1: Política (AC 1-3) | Execute | Verified |
 
-**Coverage:** 5 total, 0 mapped to tasks, 5 unmapped
+**Coverage:** 5 total, 5 mapped to tasks, 0 unmapped
 
 ---
 
 ## Success Criteria
 
-- [ ] Zero requisições ao Google antes do aceite, conferido na aba Network.
+- [x] Zero requisições ao Google antes do aceite, conferido na aba Network.
 - [ ] Depois do aceite, `page_view` aparece no DebugView em menos de 1 minuto.
-- [ ] `npm run lint` e `npm run build` passam.
+- [x] `npm run lint` e `npm run build` passam.
