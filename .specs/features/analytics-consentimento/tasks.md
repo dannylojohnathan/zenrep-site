@@ -81,7 +81,7 @@ T6 → T8
 
 **Done when**:
 
-- [ ] Cobre CNS AC 5, 6, 11 e os dois casos de borda
+- [x] Cobre CNS AC 5, 6, 11 e os dois casos de borda
 
 **Tests**: unit
 **Gate**: quick
