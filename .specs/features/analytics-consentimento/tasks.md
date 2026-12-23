@@ -129,8 +129,8 @@ T6 → T8
 
 **Done when**:
 
-- [ ] Cobre ANL AC 2 a 5 e 9
-- [ ] `npm run build` passa
+- [x] Cobre ANL AC 2 a 5 e 9
+- [x] `npm run build` passa
 
 **Tests**: unit
 **Gate**: build
