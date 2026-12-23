@@ -11,6 +11,7 @@ const sdk = vi.hoisted(() => ({
   getApps: vi.fn(() => []),
   initializeApp: vi.fn(() => ({ kind: "app" })),
   getInstallations: vi.fn(() => ({ kind: "installations" })),
+  getToken: vi.fn(() => Promise.resolve("token")),
   deleteInstallations: vi.fn(() => Promise.resolve()),
 }));
 
@@ -28,6 +29,7 @@ vi.mock("firebase/analytics", () => ({
 }));
 vi.mock("firebase/installations", () => ({
   getInstallations: sdk.getInstallations,
+  getToken: sdk.getToken,
   deleteInstallations: sdk.deleteInstallations,
 }));
 
@@ -43,7 +45,14 @@ beforeEach(async () => {
   client = await import("./client");
 });
 
-afterEach(() => vi.unstubAllEnvs());
+const deleteDatabase = vi.fn();
+
+beforeEach(() => vi.stubGlobal("indexedDB", { deleteDatabase }));
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 describe("analytics client", () => {
   it("não baixa o SDK ao importar, desligar ou registrar sem aceite", () => {
@@ -105,8 +114,32 @@ describe("analytics client", () => {
     expect(document.cookie).toBe("outro=3");
     expect(sdk.setAnalyticsCollectionEnabled).toHaveBeenLastCalledWith({ kind: "analytics" }, false);
     expect((window as unknown as Record<string, boolean>)["ga-disable-G-TEST"]).toBe(true);
-    expect(sdk.deleteInstallations).toHaveBeenCalledOnce();
+    await vi.waitFor(() => expect(sdk.deleteInstallations).toHaveBeenCalledOnce());
     expect(sdk.logEvent).not.toHaveBeenCalled();
+  });
+
+  it("espera o registro pendente antes de apagar a instalação", async () => {
+    let register = (_token: string) => {};
+    sdk.getToken.mockReturnValueOnce(new Promise<string>((resolve) => (register = resolve)));
+    await client.enable();
+
+    client.disable();
+    expect(sdk.deleteInstallations).not.toHaveBeenCalled();
+    register("token");
+    await vi.waitFor(() => expect(sdk.deleteInstallations).toHaveBeenCalledOnce());
+  });
+
+  it("sem conexão, apaga o identificador guardado no navegador", async () => {
+    sdk.getToken.mockRejectedValueOnce(new Error("offline"));
+    await client.enable();
+    client.disable();
+    await vi.waitFor(() => expect(deleteDatabase).toHaveBeenCalledWith("firebase-installations-database"));
+  });
+
+  it("numa recarga sem escolha válida, apaga o identificador sem baixar o SDK", () => {
+    client.disable();
+    expect(deleteDatabase).toHaveBeenCalledWith("firebase-installations-database");
+    expect(sdk.loaded).not.toHaveBeenCalled();
   });
 
   it("religa sem iniciar o Analytics de novo", async () => {

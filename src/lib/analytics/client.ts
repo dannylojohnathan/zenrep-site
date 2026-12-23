@@ -22,6 +22,8 @@ let sdk: Awaited<ReturnType<typeof loadSdk>> | undefined;
 let app: FirebaseApp | undefined;
 let analytics: Analytics | undefined;
 let collecting = false;
+/** O SDK já pode ter registrado uma instalação nesta página. */
+let installed = false;
 /** Um `enable` que termina depois de um `disable` não liga nada. */
 let generation = 0;
 
@@ -61,6 +63,22 @@ function clearGaCookies() {
   }
 }
 
+/** Apaga o identificador guardado no navegador, sem falar com o Google. */
+function deleteLocalInstallation() {
+  globalThis.indexedDB?.deleteDatabase("firebase-installations-database");
+}
+
+async function removeInstallation(sdkLoaded: NonNullable<typeof sdk>, from: FirebaseApp, mine: number) {
+  try {
+    const installations = sdkLoaded.getInstallations(from);
+    // Com o registro ainda pendente a exclusão falha: espera ele terminar.
+    await sdkLoaded.getToken(installations);
+    if (mine === generation) await sdkLoaded.deleteInstallations(installations);
+  } catch {
+    deleteLocalInstallation();
+  }
+}
+
 export async function enable(): Promise<boolean> {
   const config = analyticsConfig();
   if (!config) return false;
@@ -84,6 +102,7 @@ export async function enable(): Promise<boolean> {
     });
     loaded.setAnalyticsCollectionEnabled(analytics, true);
     collecting = true;
+    installed = true;
     return true;
   } catch {
     return false;
@@ -97,8 +116,11 @@ export function disable() {
   if (sdk && app && analytics && config) {
     setGaDisabled(config.measurementId, true);
     sdk.setAnalyticsCollectionEnabled(analytics, false);
-    // Apaga o identificador que o Firebase guardou no navegador.
-    sdk.deleteInstallations(sdk.getInstallations(app)).catch(() => {});
+    if (installed) void removeInstallation(sdk, app, generation);
+    installed = false;
+  } else {
+    // Recarga sem escolha válida: pode ter sobrado o identificador de uma visita anterior.
+    deleteLocalInstallation();
   }
   clearGaCookies();
 }
