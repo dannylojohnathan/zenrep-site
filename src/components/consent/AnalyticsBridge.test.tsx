@@ -84,6 +84,15 @@ describe("AnalyticsBridge", () => {
     expect(client.disable).toHaveBeenCalled();
   });
 
+  it("ao aceitar de novo, envia outro page_view da página atual", async () => {
+    store.save(["ANALYTICS"]);
+    render(<Bridge />);
+    await settle();
+    await act(async () => store.save([]));
+    await act(async () => store.save(["ANALYTICS"]));
+    expect(events()).toHaveLength(2);
+  });
+
   it("não registra página quando o SDK não liga", async () => {
     client.enable.mockResolvedValueOnce(false);
     store.save(["ANALYTICS"]);

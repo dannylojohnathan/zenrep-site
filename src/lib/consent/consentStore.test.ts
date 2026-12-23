@@ -59,6 +59,15 @@ describe("consentStore", () => {
     unsubscribe();
   });
 
+  it("relê a escolha quando a aba volta a ficar visível", () => {
+    const unsubscribe = store.subscribe(() => {});
+    store.save(["ANALYTICS"]);
+    clearCookie();
+    document.dispatchEvent(new Event("visibilitychange"));
+    expect(store.getSnapshot().choice).toBeNull();
+    unsubscribe();
+  });
+
   it("mantém a escolha em memória quando o navegador bloqueia cookies", () => {
     vi.spyOn(document, "cookie", "set").mockImplementation(() => {});
     store.save(["ANALYTICS"]);

@@ -232,7 +232,7 @@ T6 → T9 → T10 → T11 → T12
 
 **Done when**:
 
-- [ ] Teste falha sem a correção e passa com ela
+- [x] Teste falha sem a correção e passa com ela
 
 **Tests**: unit
 **Gate**: quick

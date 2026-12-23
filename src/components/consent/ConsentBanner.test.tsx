@@ -108,6 +108,16 @@ describe("aviso de cookies", () => {
     expect(banner()).toBeNull();
   });
 
+  it("o painel é operável pelo teclado", async () => {
+    render(ui);
+    await userEvent.click(button("Personalizar"));
+    box(/Análise/).focus();
+    await userEvent.keyboard(" ");
+    button("Salvar escolha").focus();
+    await userEvent.keyboard("{Enter}");
+    expect(choice()).toEqual(["ANALYTICS"]);
+  });
+
   it("sem Firebase configurado não mostra aviso nem link no rodapé", () => {
     vi.stubEnv(VARS[3], "");
     const { container } = render(ui);

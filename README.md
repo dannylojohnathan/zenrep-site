@@ -53,8 +53,9 @@ Use o mesmo app Web do `zenrep-web`. Faltando uma delas, o site não mostra o av
 ### No console do GA4
 
 1. **Fluxo Web → Medição otimizada → Visualizações de página:** desligue "Mudanças de página baseadas em eventos do histórico". O site envia o próprio `page_view`; com a opção ligada a contagem duplica.
-2. **Retenção de dados:** 14 meses. É o prazo informado na Política de Privacidade.
-3. **Dimensões personalizadas** (escopo evento): `store`.
+2. **Fluxo Web → Medição otimizada → Pesquisa no site:** desligue. Ela lê parâmetros do endereço, fora do filtro do site.
+3. **Retenção de dados:** 14 meses. É o prazo informado na Política de Privacidade.
+4. **Dimensões personalizadas** (escopo evento): `store`.
 
 ### Eventos
 

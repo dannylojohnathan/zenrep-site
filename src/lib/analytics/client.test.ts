@@ -119,7 +119,7 @@ describe("analytics client", () => {
   });
 
   it("espera o registro pendente antes de apagar a instalação", async () => {
-    let register = (_token: string) => {};
+    let register: (token: string) => void = () => {};
     sdk.getToken.mockReturnValueOnce(new Promise<string>((resolve) => (register = resolve)));
     await client.enable();
 
