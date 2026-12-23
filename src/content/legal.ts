@@ -574,7 +574,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
             {
               kind: "list",
               items: [
-                "Dados coletados: páginas visitadas, cliques nos links que levam ao app e em links externos, rolagem da página, origem da visita (incluindo parâmetros de campanha), dados do navegador e do aparelho, localização aproximada e um identificador aleatório em cookie.",
+                "Dados coletados: páginas visitadas, cliques nos links que levam ao app e em links externos, rolagem da página, origem da visita (incluindo parâmetros de campanha), dados do navegador e do aparelho, localização aproximada, um identificador aleatório em cookie e um identificador de instalação do Firebase guardado no navegador.",
                 "Não enviamos seu nome, e-mail nem qualquer texto que você digite.",
                 "O Google trata esses dados em nosso nome e pode processá-los em servidores fora do Brasil (LGPD, art. 33).",
                 "Sua escolha fica guardada em um cookie no seu navegador por 12 meses. Os cookies de análise também duram até 12 meses, e os dados no Google Analytics são mantidos por até 14 meses."
@@ -582,7 +582,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
             },
             {
               kind: "paragraph",
-              text: "Para mudar de ideia, use \"Preferências de cookies\" no rodapé do site. A revogação interrompe a coleta e apaga os cookies de análise, mas não apaga o que já foi enviado. Você pode pedir a exclusão por privacidade@zenrep.com.br. Como o site não identifica o visitante, pode não ser possível localizar os seus dados."
+              text: "Para mudar de ideia, use \"Preferências de cookies\" no rodapé do site. A revogação interrompe a coleta e apaga os cookies de análise e esse identificador de instalação, mas não apaga o que já foi enviado. Você pode pedir a exclusão por privacidade@zenrep.com.br. Como o site não identifica o visitante, pode não ser possível localizar os seus dados."
             }
           ]
         },

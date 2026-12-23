@@ -11,6 +11,7 @@ describe("Política de Privacidade: visitante do site", () => {
     ["dados coletados", "páginas visitadas"],
     ["operador", "Google"],
     ["transferência internacional", "fora do Brasil"],
+    ["identificador do Firebase", "identificador de instalação do Firebase"],
     ["validade da escolha", "12 meses"],
     ["como revogar", "Preferências de cookies"],
     ["revogação não apaga o enviado", "não apaga o que já foi enviado"],
