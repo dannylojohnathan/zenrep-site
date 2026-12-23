@@ -64,9 +64,22 @@ function clearGaCookies() {
   }
 }
 
-/** Apaga o identificador guardado no navegador, sem falar com o Google. */
+/**
+ * Apaga o identificador guardado no navegador, sem falar com o Google. Limpa os registros em vez de
+ * excluir o banco: a exclusão fica presa enquanto alguma aba o mantém aberto.
+ */
 function deleteLocalInstallation() {
-  globalThis.indexedDB?.deleteDatabase("firebase-installations-database");
+  const request = globalThis.indexedDB?.open("firebase-installations-database");
+  if (!request) return;
+  // Não existia: cancela a criação, porque um banco sem a tabela quebraria o Firebase.
+  request.onupgradeneeded = () => request.transaction?.abort();
+  request.onerror = (event) => event.preventDefault();
+  request.onsuccess = () => {
+    const db = request.result;
+    const store = "firebase-installations-store";
+    if (db.objectStoreNames.contains(store)) db.transaction(store, "readwrite").objectStore(store).clear();
+    db.close();
+  };
 }
 
 async function removeInstallation(

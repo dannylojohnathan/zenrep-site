@@ -1,3 +1,4 @@
+import { IDBFactory } from "fake-indexeddb";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const sdk = vi.hoisted(() => ({
@@ -45,14 +46,32 @@ beforeEach(async () => {
   client = await import("./client");
 });
 
-const deleteDatabase = vi.fn();
+const DB = "firebase-installations-database";
+const STORE = "firebase-installations-store";
 
-beforeEach(() => vi.stubGlobal("indexedDB", { deleteDatabase }));
+beforeEach(() => vi.stubGlobal("indexedDB", new IDBFactory()));
 
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
+
+const done = <T,>(request: IDBRequest<T>) =>
+  new Promise<T>((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+
+/** O banco como o Firebase o deixa, com a conexão aberta, como numa aba que segue carregada. */
+async function installationInOtherTab() {
+  const request = indexedDB.open(DB, 1);
+  request.onupgradeneeded = () => request.result.createObjectStore(STORE);
+  const db = await done(request);
+  await done(db.transaction(STORE, "readwrite").objectStore(STORE).put({ fid: "abc" }, "app"));
+  return db;
+}
+
+const records = (db: IDBDatabase) => done(db.transaction(STORE).objectStore(STORE).count());
 
 describe("analytics client", () => {
   it("não baixa o SDK ao importar, desligar ou registrar sem aceite", () => {
@@ -156,17 +175,27 @@ describe("analytics client", () => {
     );
   });
 
-  it("sem conexão, apaga o identificador guardado no navegador", async () => {
-    sdk.getToken.mockRejectedValueOnce(new Error("offline"));
+  it("sem conexão, apaga o identificador na hora, com o banco ainda aberto", async () => {
+    const db = await installationInOtherTab();
+    sdk.deleteInstallations.mockRejectedValueOnce(new Error("offline"));
     await client.enable();
     client.disable();
-    await vi.waitFor(() => expect(deleteDatabase).toHaveBeenCalledWith("firebase-installations-database"));
+    await vi.waitFor(async () => expect(await records(db)).toBe(0));
   });
 
-  it("numa recarga sem escolha válida, apaga o identificador sem baixar o SDK", () => {
+  it("numa carga sem escolha válida, apaga o identificador sem baixar o SDK nem travar a outra aba", async () => {
+    const db = await installationInOtherTab();
     client.disable();
-    expect(deleteDatabase).toHaveBeenCalledWith("firebase-installations-database");
+    await vi.waitFor(async () => expect(await records(db)).toBe(0));
+    // Excluir o banco deixaria esta abertura presa atrás da conexão da outra aba.
+    await expect(done(indexedDB.open(DB))).resolves.toBeTruthy();
     expect(sdk.loaded).not.toHaveBeenCalled();
+  });
+
+  it("não cria o banco de quem nunca teve identificador", async () => {
+    client.disable();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(await indexedDB.databases()).toEqual([]);
   });
 
   it("religa sem iniciar o Analytics de novo", async () => {
