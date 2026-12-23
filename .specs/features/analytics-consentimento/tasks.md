@@ -162,7 +162,7 @@ T6 → T8
 
 **Done when**:
 
-- [ ] README lista as quatro variáveis e os ajustes do GA4
+- [x] README lista as quatro variáveis e os ajustes do GA4
 
 **Tests**: none
 **Gate**: build
