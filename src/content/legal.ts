@@ -158,8 +158,8 @@ export const termsOfUseContent: LegalDocumentContent = {
 export const privacyPolicyContent: LegalDocumentContent = {
   eyebrow: "documento legal",
   title: "Política de Privacidade",
-  lastUpdated: "Dezembro de 2026",
-  version: "Versão 1.1 · Dezembro 2026",
+  lastUpdated: "23 de dezembro de 2026",
+  version: "Versão 1.2 · Dezembro 2026",
   intro: [{ kind: "paragraph", text: LGPD_REFERENCE }],
   sections: [
     {
