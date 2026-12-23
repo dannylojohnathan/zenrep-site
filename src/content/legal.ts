@@ -377,6 +377,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
               items: [
                 "Nome completo",
                 "Endereço de email",
+                "Data de nascimento (obrigatória).",
                 "Foto de perfil.",
                 "Dados de login com Google ou Apple, quando você optar por esse método."
               ]
@@ -444,6 +445,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
               kind: "list",
               items: [
                 "Criar e manter sua conta na plataforma.",
+                "Confirmar que você tem 18 anos ou mais.",
                 "Personalizar programas de treino conforme seu perfil físico.",
                 "Acompanhar seu progresso.",
                 "Enviar notificações sobre treinos e atualizações.",
@@ -572,7 +574,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
           blocks: [
             {
               kind: "paragraph",
-              text: "A ZenRep é destinada exclusivamente a maiores de 18 anos e não coleta intencionalmente dados de crianças e adolescentes. Se identificarmos uma conta de menor, ela será encerrada e os dados apagados, salvo o que a lei obrigar a guardar (LGPD, art. 16).",
+              text: "A ZenRep é destinada exclusivamente a maiores de 18 anos e não coleta intencionalmente dados de crianças e adolescentes. No cadastro, pedimos a data de nascimento e não criamos contas para menores de 18 anos. Se identificarmos uma conta de menor, ela será encerrada e os dados apagados, salvo o que a lei obrigar a guardar (LGPD, art. 16).",
             },
             {
               kind: "paragraph",
