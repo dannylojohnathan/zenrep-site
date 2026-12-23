@@ -35,15 +35,20 @@ export interface LegalDocumentContent {
 
 const LGPD_REFERENCE =
   "Conforme Lei Geral de Proteção de Dados (LGPD) — Lei nº 13.709/2018";
-const LAST_UPDATED = "Maio de 2026";
-const VERSION = "Versão 1.0 · Maio 2026";
+const TERMS_LAST_UPDATED = "23 de dezembro de 2026";
+const TERMS_VERSION = "Versão 1.1 · Dezembro 2026";
 
 export const termsOfUseContent: LegalDocumentContent = {
   eyebrow: "documento legal",
   title: "Termos de Uso",
-  lastUpdated: LAST_UPDATED,
-  version: VERSION,
-  intro: [{ kind: "paragraph", text: LGPD_REFERENCE }],
+  lastUpdated: TERMS_LAST_UPDATED,
+  version: TERMS_VERSION,
+  intro: [
+    {
+      kind: "paragraph",
+      text: "Estes Termos seguem a legislação brasileira, em especial a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018), o Marco Civil da Internet (Lei nº 12.965/2014), o Código de Defesa do Consumidor (Lei nº 8.078/1990) e o Estatuto Digital da Criança e do Adolescente (Lei nº 15.211/2025).",
+    },
+  ],
   sections: [
     {
       id: "termos",
@@ -65,13 +70,21 @@ export const termsOfUseContent: LegalDocumentContent = {
             {
               kind: "list",
               items: [
-                "Ser maior de 18 (dezoito) anos de idade ou ter consentimento de responsável legal.",
-                "Possuir capacidade legal para firmar contratos.",
+                "Ser maior de 18 (dezoito) anos de idade ou, se menor, usar a plataforma com autorização e acompanhamento do responsável legal.",
+                "Ter capacidade legal para aceitar estes Termos ou estar assistido ou representado por quem a tenha.",
                 "Não estar proibido por lei de usar os serviços.",
-                "Aceitar os termos de forma voluntária e consciente."
-              ]
-            }
-          ]
+                "Aceitar os termos de forma voluntária e consciente.",
+              ],
+            },
+            {
+              kind: "paragraph",
+              text: "O responsável que autoriza o uso responde pelo menor e pode pedir, a qualquer momento, acesso aos dados dele ou o encerramento da conta, por privacidade@zenrep.com.br. O tratamento de dados de crianças e adolescentes observa o melhor interesse deles (LGPD, art. 14).",
+            },
+            {
+              kind: "paragraph",
+              text: "Se houver indícios de que uma conta é usada por menor sem a autorização exigida, a ZenRep pode suspendê-la. O responsável pode contestar a suspensão pelo mesmo e-mail.",
+            },
+          ],
         },
         {
           id: "1-3",
@@ -117,18 +130,21 @@ export const termsOfUseContent: LegalDocumentContent = {
           blocks: [
             {
               kind: "paragraph",
-              text: 'A ZENREP é oferecida "no estado em que se encontra". Na máxima extensão permitida pela lei, a ZENREP não se responsabiliza por:'
+              text: "Na máxima extensão permitida pela lei, a ZenRep não se responsabiliza por:",
             },
             {
               kind: "list",
               items: [
-                "Danos diretos, indiretos, incidentais ou consequenciais.",
-                "Lucros cessantes ou perda de dados.",
-                "Interrupções ou falhas no serviço.",
-                "Acesso não autorizado a seus dados."
-              ]
-            }
-          ]
+                "Lucros cessantes e danos indiretos.",
+                "Interrupções ou falhas causadas por terceiros, por força maior ou pela conexão e pelo aparelho do usuário.",
+                "Conteúdo publicado por usuários, observada a legislação aplicável, em especial o Marco Civil da Internet.",
+              ],
+            },
+            {
+              kind: "note",
+              text: "Nada nestes Termos afasta ou reduz direitos garantidos pelo Código de Defesa do Consumidor ou pela LGPD, nem a responsabilidade da ZenRep por danos que ela causar, inclusive no tratamento de dados pessoais.",
+            },
+          ],
         },
         {
           id: "1-6",
@@ -136,9 +152,9 @@ export const termsOfUseContent: LegalDocumentContent = {
           blocks: [
             {
               kind: "paragraph",
-              text: "Reservamos o direito de modificar estes Termos a qualquer momento. Alterações significativas serão comunicadas via email ou notificação na plataforma. Seu uso contínuo após as alterações constitui aceitação dos novos termos."
-            }
-          ]
+              text: "Podemos modificar estes Termos. Alterações significativas serão comunicadas por e-mail ou notificação na plataforma antes de valerem. Se você não concordar, pode encerrar sua conta. O uso da plataforma após a vigência das alterações significa que você as aceitou. Quando a lei exigir um novo consentimento, ele será pedido separadamente.",
+            },
+          ],
         },
         {
           id: "1-7",
@@ -146,10 +162,170 @@ export const termsOfUseContent: LegalDocumentContent = {
           blocks: [
             {
               kind: "paragraph",
-              text: "Você pode encerrar sua conta a qualquer momento através das configurações da plataforma. A ZENREP pode encerrar sua conta se violar estes termos. Ao encerrar, você perde acesso aos dados e conteúdo salvo, conforme política de retenção descrita na Política de Privacidade."
-            }
-          ]
-        }
+              text: "Você pode encerrar sua conta a qualquer momento em Configurações → Excluir conta no app. A ZenRep pode suspender ou encerrar contas que violem estes Termos. Os efeitos sobre seus dados estão descritos na seção 1.12 e na Política de Privacidade.",
+            },
+          ],
+        },
+        {
+          id: "1-8",
+          heading: "1.8. Conteúdo do Usuário e Regras de Conduta",
+          blocks: [
+            {
+              kind: "paragraph",
+              text: "Nome, foto de perfil, biografia, nomes de redes sociais e treinos publicados podem ser vistos por outras pessoas. Você é responsável pelo que publica e declara ter o direito de publicá-lo.",
+            },
+            {
+              kind: "paragraph",
+              text: "O conteúdo continua sendo seu. Você autoriza a ZenRep, de forma gratuita e não exclusiva, a armazená-lo e exibi-lo na plataforma enquanto for necessário para prestar o serviço.",
+            },
+            {
+              kind: "paragraph",
+              text: "A ZenRep não tolera conteúdo ofensivo nem comportamento abusivo. É proibido publicar ou praticar:",
+            },
+            {
+              kind: "list",
+              items: [
+                "Conteúdo ilegal, ou que incentive atividades ilegais.",
+                "Conteúdo sexual, pornográfico ou com nudez.",
+                "Qualquer conteúdo que explore, sexualize ou coloque em risco crianças e adolescentes.",
+                "Discurso de ódio ou discriminação por raça, cor, etnia, religião, origem, gênero, orientação sexual, deficiência, idade ou aparência.",
+                "Assédio, intimidação, ameaças, perseguição ou humilhação.",
+                "Violência, automutilação ou práticas que ponham a saúde em risco, inclusive em treinos.",
+                "Imagem, voz, nome ou dados pessoais de outra pessoa sem permissão.",
+                "Perfis falsos ou que se passem por outra pessoa ou organização.",
+                "Spam, golpes e publicidade não autorizada.",
+                "Conteúdo que viole direitos autorais, marcas ou outros direitos de terceiros.",
+              ],
+            },
+            {
+              kind: "paragraph",
+              text: "Textos com termos proibidos podem ser recusados automaticamente antes da publicação.",
+            },
+          ],
+        },
+        {
+          id: "1-9",
+          heading: "1.9. Como Denunciar e Bloquear",
+          blocks: [
+            {
+              kind: "list",
+              items: [
+                "Denunciar: abra o perfil ou o treino público, toque no botão de opções, escolha \"Denunciar\" e informe o motivo.",
+                "Bloquear: abra o perfil da pessoa, toque no botão de opções e escolha \"Bloquear\". Vocês deixam de se seguir e de ver um ao outro, e a pessoa não é avisada.",
+                "Desbloquear: acesse Configurações → Pessoas bloqueadas e toque em \"Desbloquear\".",
+              ],
+            },
+            {
+              kind: "paragraph",
+              text: "Analisamos as denúncias em até 24 horas. Quem foi denunciado não é informado sobre quem denunciou. Você também pode denunciar, inclusive sem ter conta, por suporte@zenrep.com.br.",
+            },
+            {
+              kind: "paragraph",
+              text: "Imagens íntimas divulgadas sem autorização e violações a direitos de crianças e adolescentes podem ser comunicadas pela própria vítima, por seu representante ou, no caso de menores, também pelo Ministério Público e por entidades de defesa. O conteúdo que viole esses direitos será removido sem necessidade de ordem judicial, e os casos previstos em lei serão comunicados às autoridades.",
+            },
+          ],
+        },
+        {
+          id: "1-10",
+          heading: "1.10. Moderação, Suspensão e Recurso",
+          blocks: [
+            {
+              kind: "paragraph",
+              text: "A ZenRep pode, ao constatar violação destes Termos ou da lei:",
+            },
+            {
+              kind: "list",
+              items: [
+                "Remover ou ocultar o conteúdo.",
+                "Impedir que um treino removido seja publicado novamente.",
+                "Suspender ou encerrar a conta.",
+              ],
+            },
+            {
+              kind: "paragraph",
+              text: "A decisão considera a gravidade e a repetição da conduta. Você pode pedir os motivos e contestar a remoção do conteúdo ou a suspensão da conta por suporte@zenrep.com.br. O pedido será analisado por uma pessoa e respondido por e-mail.",
+            },
+            {
+              kind: "paragraph",
+              text: "O uso abusivo ou de má-fé das denúncias também viola estes Termos.",
+            },
+          ],
+        },
+        {
+          id: "1-11",
+          heading: "1.11. Proteção de Dados Pessoais (LGPD)",
+          blocks: [
+            {
+              kind: "paragraph",
+              text: "Os dados pessoais são tratados conforme a LGPD e a Política de Privacidade, que informa quais dados coletamos, para que os usamos, com quem os compartilhamos e por quanto tempo os guardamos. O tratamento segue, entre outros, os princípios da finalidade, necessidade, transparência, segurança e não discriminação (art. 6º) e se apoia nas bases legais do art. 7º, como a execução do contrato e o consentimento.",
+            },
+            {
+              kind: "paragraph",
+              text: "Como titular, você pode, sem custo (art. 18):",
+            },
+            {
+              kind: "list",
+              items: [
+                "Confirmar se tratamos seus dados e acessá-los.",
+                "Corrigir dados incompletos, inexatos ou desatualizados.",
+                "Pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários, excessivos ou tratados em desacordo com a lei.",
+                "Pedir a portabilidade e a eliminação dos dados tratados com consentimento, ressalvadas as hipóteses legais de conservação.",
+                "Saber com quem compartilhamos seus dados.",
+                "Ser informado sobre as consequências de não consentir e revogar o consentimento.",
+              ],
+            },
+            {
+              kind: "paragraph",
+              text: "Envie o pedido para privacidade@zenrep.com.br ou fale com o Encarregado pelo tratamento de dados em dpo@zenrep.com.br. Você também pode apresentar reclamação à Autoridade Nacional de Proteção de Dados (ANPD).",
+            },
+          ],
+        },
+        {
+          id: "1-12",
+          heading: "1.12. Dados Após o Encerramento e Denúncias",
+          blocks: [
+            {
+              kind: "paragraph",
+              text: "Para apurar uma denúncia, guardamos o motivo, o relato e uma cópia do conteúdo denunciado. Denúncias resolvidas são apagadas após 180 dias.",
+            },
+            {
+              kind: "list",
+              items: [
+                "Se você excluir sua conta, seus dados são apagados, incluindo as denúncias feitas contra você, salvo o que a lei obrigar a guardar (LGPD, art. 16). Cópias de segurança podem mantê-los por prazo limitado.",
+                "Denúncias que você tiver feito podem ser mantidas sem identificar você, para proteger outros usuários.",
+                "Numa conta suspensa, os dados são preservados. Como ela não permite entrar no app, peça a exclusão por privacidade@zenrep.com.br.",
+              ],
+            },
+          ],
+        },
+        {
+          id: "1-13",
+          heading: "1.13. Lei Aplicável e Foro",
+          blocks: [
+            {
+              kind: "paragraph",
+              text: "Estes Termos são regidos pelas leis brasileiras. Fica eleito o foro do domicílio do usuário no Brasil para resolver qualquer disputa.",
+            },
+          ],
+        },
+        {
+          id: "1-14",
+          heading: "1.14. Contato",
+          blocks: [
+            {
+              kind: "paragraph",
+              text: "ZenRep, operada por Francielly Luanne de Sousa Bernardino, CNPJ 70.416.723/0001-51.",
+            },
+            {
+              kind: "list",
+              items: [
+                "Suporte e denúncias: suporte@zenrep.com.br, ou Configurações → Fale conosco no app.",
+                "Privacidade: privacidade@zenrep.com.br.",
+                "Encarregado de Proteção de Dados: dpo@zenrep.com.br.",
+              ],
+            },
+          ],
+        },
       ]
     }
   ]
