@@ -68,21 +68,21 @@ export const termsOfUseContent: LegalDocumentContent = {
           heading: "1.2. Elegibilidade do Usuário",
           blocks: [
             {
+              kind: "paragraph",
+              text: "A ZenRep é destinada exclusivamente a maiores de 18 (dezoito) anos. Menores de idade não podem criar conta nem usar a plataforma, mesmo com autorização do responsável. Para usar a ZenRep, você precisa:",
+            },
+            {
               kind: "list",
               items: [
-                "Ser maior de 18 (dezoito) anos de idade ou, se menor, usar a plataforma com autorização e acompanhamento do responsável legal.",
-                "Ter capacidade legal para aceitar estes Termos ou estar assistido ou representado por quem a tenha.",
+                "Ter 18 anos ou mais.",
+                "Ter capacidade legal para aceitar estes Termos.",
                 "Não estar proibido por lei de usar os serviços.",
                 "Aceitar os termos de forma voluntária e consciente.",
               ],
             },
             {
               kind: "paragraph",
-              text: "O responsável que autoriza o uso responde pelo menor e pode pedir, a qualquer momento, acesso aos dados dele ou o encerramento da conta, por privacidade@zenrep.com.br. O tratamento de dados de crianças e adolescentes observa o melhor interesse deles (LGPD, art. 14).",
-            },
-            {
-              kind: "paragraph",
-              text: "Se houver indícios de que uma conta é usada por menor sem a autorização exigida, a ZenRep pode suspendê-la. O responsável pode contestar a suspensão pelo mesmo e-mail.",
+              text: "Se identificarmos ou houver indícios de que uma conta pertence a menor de 18 anos, poderemos suspendê-la ou encerrá-la. Se for um engano, você pode contestar por suporte@zenrep.com.br. Pais e responsáveis podem avisar sobre contas de menores e pedir a exclusão dos dados por privacidade@zenrep.com.br.",
             },
           ],
         },
@@ -335,7 +335,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
   eyebrow: "documento legal",
   title: "Política de Privacidade",
   lastUpdated: "23 de dezembro de 2026",
-  version: "Versão 1.2 · Dezembro 2026",
+  version: "Versão 1.3 · Dezembro 2026",
   intro: [{ kind: "paragraph", text: LGPD_REFERENCE }],
   sections: [
     {
@@ -565,6 +565,20 @@ export const privacyPolicyContent: LegalDocumentContent = {
               text: "Você pode desligar a análise a qualquer momento em Configurações → Privacidade no app. Também pode desabilitar cookies nas configurações do navegador, mas isso pode afetar a funcionalidade da plataforma."
             }
           ]
+        },
+        {
+          id: "2-9",
+          heading: "2.9. Crianças e Adolescentes",
+          blocks: [
+            {
+              kind: "paragraph",
+              text: "A ZenRep é destinada exclusivamente a maiores de 18 anos e não coleta intencionalmente dados de crianças e adolescentes. Se identificarmos uma conta de menor, ela será encerrada e os dados apagados, salvo o que a lei obrigar a guardar (LGPD, art. 16).",
+            },
+            {
+              kind: "paragraph",
+              text: "Pais e responsáveis que souberem de uma conta de menor podem avisar e pedir a exclusão dos dados por privacidade@zenrep.com.br.",
+            },
+          ],
         }
       ]
     },
@@ -893,7 +907,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
               items: [
                 "Ter lido e entendido esta Política de Privacidade.",
                 "Consentir com o processamento de seus dados conforme descrito.",
-                "Ter 18 anos ou ter autorização do responsável.",
+                "Ter 18 anos ou mais.",
                 "Fornecer informações precisas e atualizadas.",
                 "Reconhecer as isenções de responsabilidade sobre saúde e segurança."
               ]
