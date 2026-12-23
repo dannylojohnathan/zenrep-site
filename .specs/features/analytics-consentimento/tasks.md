@@ -65,7 +65,7 @@ T6 → T8
 
 **Done when**:
 
-- [ ] Cobre CNS AC 5, 7, 8 e a validade de 12 meses
+- [x] Cobre CNS AC 5, 7, 8 e a validade de 12 meses
 
 **Tests**: unit
 **Gate**: quick
