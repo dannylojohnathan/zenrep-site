@@ -1,21 +1,23 @@
-import { BentoFeatures } from "@/components/sections/BentoFeatures";
-import { CommunitySection } from "@/components/sections/CommunitySection";
+import { Challenges } from "@/components/sections/Challenges";
+import { Community } from "@/components/sections/Community";
+import { Exercises } from "@/components/sections/Exercises";
 import { Faq } from "@/components/sections/Faq";
-import { FeatureMarquee } from "@/components/sections/FeatureMarquee";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
+import { SectionReveal } from "@/components/ui/SectionReveal";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <FeatureMarquee />
-      <BentoFeatures />
       <HowItWorks />
-      <CommunitySection />
+      <Challenges />
+      <Community />
+      <Exercises />
       <Faq />
       <FinalCta />
+      <SectionReveal />
     </>
   );
 }

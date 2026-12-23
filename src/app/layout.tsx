@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Sora } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { IconSprite } from "@/components/ui/Icons";
 import { siteConfig } from "@/content/site";
 import { JsonLd } from "@/lib/seo/JsonLd";
-import { themeBootScript } from "@/lib/theme";
 import "./globals.css";
 
 const sora = Sora({
@@ -16,7 +16,7 @@ const sora = Sora({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} · ${siteConfig.tagline}`,
+    default: `${siteConfig.name}: ${siteConfig.headline.toLowerCase()}`,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -26,13 +26,13 @@ export const metadata: Metadata = {
     "check-in academia",
     "ranking fitness",
     "comunidade fitness",
-    "ofensiva de treino",
+    "treino guiado",
     "treino grátis",
     "conquistas",
   ],
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${siteConfig.name} · ${siteConfig.tagline}`,
+    title: `${siteConfig.name}: ${siteConfig.headline.toLowerCase()}`,
     description: siteConfig.description,
     url: "/",
     siteName: siteConfig.name,
@@ -41,17 +41,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} · ${siteConfig.tagline}`,
+    title: `${siteConfig.name}: ${siteConfig.headline.toLowerCase()}`,
     description: siteConfig.description,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f7f2" },
-    { media: "(prefers-color-scheme: dark)", color: "#070a09" },
-  ],
+  themeColor: "#0f6e56",
+  colorScheme: "dark",
 };
 
 const organizationJsonLd = {
@@ -76,11 +74,9 @@ const applicationJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={sora.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
-      </head>
-      <body className="min-h-screen overflow-x-hidden">
+    <html lang="pt-BR" className={sora.variable} data-scroll-behavior="smooth">
+      <body className="min-h-screen">
+        <IconSprite />
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={applicationJsonLd} />
         <SiteHeader />

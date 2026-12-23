@@ -37,9 +37,9 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <span style={{ fontSize: 92, fontWeight: 700, lineHeight: 1, letterSpacing: -5 }}>
-            Treinou? Faz check-in.
+            {siteConfig.headline}
           </span>
-          <span style={{ fontSize: 34, color: "#C0DD97" }}>{siteConfig.tagline} · 100% gratuito</span>
+          <span style={{ fontSize: 34, color: "#C0DD97" }}>{siteConfig.tagline}</span>
         </div>
       </div>
     ),

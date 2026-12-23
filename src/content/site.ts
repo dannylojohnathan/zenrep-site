@@ -2,40 +2,24 @@ export const siteConfig = {
   name: "ZenRep",
   // Trocar pelo domínio real no deploy.
   url: "https://zenrep.app",
+  webAppUrl: "https://app.zenrep.com.br",
+  // Quando o app estiver nas lojas, cole os links aqui: os botões deixam de mostrar "Em breve".
+  stores: { appStore: "", googlePlay: "" },
   tagline: "Check-ins, Conquistas e Comunidade Fitness",
+  headline: "Constância que vira conquista",
   description:
-    "Registre treinos, faça check-in, mantenha a ofensiva e suba no ranking. Desafie amigos e treine com gente do Brasil todo. 100% gratuito.",
+    "Check-ins, Conquistas e Comunidade Fitness. O ZenRep transforma constância em conquista, sozinho ou com amigos.",
   locale: "pt_BR",
-  downloadHref: "/#baixar",
+  // O blog ainda não está no ar (será publicado pelo WordPress): o item sem href aparece como "Em breve".
   navigation: [
     { label: "Como funciona", href: "/#como-funciona" },
-    { label: "Comunidade", href: "/#comunidade" },
-    { label: "Ranking", href: "/ranking" },
-    { label: "Treinos", href: "/treinos" },
+    { label: "Desafios", href: "/#desafios" },
+    { label: "Exercícios", href: "/#exercicios" },
+    { label: "Perguntas", href: "/#perguntas" },
+    { label: "Blog", href: null },
   ],
-  footerLinks: [
-    { label: "Treinos", href: "/treinos", newTab: false },
-    { label: "Ranking", href: "/ranking", newTab: false },
-    { label: "Termos de uso", href: "/termos-de-uso", newTab: true },
-    { label: "Privacidade", href: "/politica-de-privacidade", newTab: true },
+  legalLinks: [
+    { label: "Termos de uso", href: "/termos-de-uso" },
+    { label: "Privacidade", href: "/politica-de-privacidade" },
   ],
 } as const;
-
-export const pillars = [
-  {
-    title: "Registre treinos",
-    description: "Monte seus treinos, alcance metas e desenvolva consistência.",
-  },
-  {
-    title: "Desafie amigos",
-    description: "Siga pessoas e interaja com quem treina no Brasil todo.",
-  },
-  {
-    title: "Ganhe pontos",
-    description: "Suba no ranking e conquiste recompensas a cada check-in.",
-  },
-  {
-    title: "100% gratuito",
-    description: "Para todos e sem complicação. Sem plano pago escondido.",
-  },
-] as const;
