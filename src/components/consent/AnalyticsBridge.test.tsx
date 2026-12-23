@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { StoreButtons } from "@/components/ui/StoreButtons";
 
 const client = vi.hoisted(() => ({
+  // O filtro do endereço é testado em client.test.ts.
+  setPage: vi.fn(() => `${window.location.origin}${window.location.pathname}`),
   enable: vi.fn(() => Promise.resolve(true)),
   disable: vi.fn(),
   log: vi.fn(),
@@ -55,7 +57,7 @@ describe("AnalyticsBridge", () => {
       {
         name: "page_view",
         params: {
-          page_location: `${location.origin}/?utm_source=insta&utm_campaign=x`,
+          page_location: `${location.origin}/`,
           page_title: "Início",
         },
       },

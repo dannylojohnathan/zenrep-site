@@ -2,15 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { disable, enable, log } from "@/lib/analytics/client";
+import { disable, enable, log, setPage } from "@/lib/analytics/client";
 import { useConsent } from "./useConsent";
-
-/** Endereço sem query string, exceto os `utm_*` que dizem de onde veio a visita. */
-function pageLocation(pathname: string) {
-  const utm = [...new URLSearchParams(window.location.search)].filter(([key]) => key.startsWith("utm_"));
-  const query = utm.length ? `?${new URLSearchParams(utm)}` : "";
-  return `${window.location.origin}${pathname}${query}`;
-}
 
 function trackClick(event: MouseEvent) {
   const target = (event.target as Element).closest<HTMLElement>("[data-track]");
@@ -49,7 +42,7 @@ export function AnalyticsBridge() {
   useEffect(() => {
     if (!ready || sent.current === pathname) return;
     sent.current = pathname;
-    log({ name: "page_view", params: { page_location: pageLocation(pathname), page_title: document.title } });
+    log({ name: "page_view", params: { page_location: setPage(), page_title: document.title } });
   }, [ready, pathname]);
 
   useEffect(() => {

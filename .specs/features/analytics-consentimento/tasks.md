@@ -38,6 +38,12 @@ T5 → T6 → T7
 T6 → T8
 ```
 
+### Phase 3: Correções da verificação
+
+```
+T6 → T9 → T10 → T11 → T12
+```
+
 ## Task Breakdown
 
 ### T1: Instalar Vitest e Testing Library e criar `npm test`
@@ -166,6 +172,70 @@ T6 → T8
 
 **Tests**: none
 **Gate**: build
+
+---
+
+### T9: Filtrar o endereço em todos os eventos
+
+**What**: Filtrar o endereço em todos os eventos (correção da verificação)
+**Where**: `src/lib/analytics/client.ts`
+**Depends on**: T6
+**Requirement**: ANL-01
+
+**Done when**:
+
+- [x] Teste falha sem a correção e passa com ela
+
+**Tests**: unit
+**Gate**: quick
+
+---
+
+### T10: Apagar a instalação do Firebase em toda revogação
+
+**What**: Apagar a instalação do Firebase em toda revogação (correção da verificação)
+**Where**: `src/lib/analytics/client.ts`
+**Depends on**: T9
+**Requirement**: ANL-01
+
+**Done when**:
+
+- [ ] Teste falha sem a correção e passa com ela
+
+**Tests**: unit
+**Gate**: quick
+
+---
+
+### T11: Política descreve o identificador do Firebase
+
+**What**: Política descreve o identificador do Firebase (correção da verificação)
+**Where**: `src/content/legal.ts`
+**Depends on**: T10
+**Requirement**: POL-01
+
+**Done when**:
+
+- [ ] Teste falha sem a correção e passa com ela
+
+**Tests**: unit
+**Gate**: quick
+
+---
+
+### T12: Testes para os mutantes que sobreviveram
+
+**What**: Testes para os mutantes que sobreviveram (correção da verificação)
+**Where**: `src/app/layout.test.tsx`
+**Depends on**: T11
+**Requirement**: CNS-01
+
+**Done when**:
+
+- [ ] Teste falha sem a correção e passa com ela
+
+**Tests**: unit
+**Gate**: quick
 
 ---
 

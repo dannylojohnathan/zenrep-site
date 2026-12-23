@@ -74,7 +74,7 @@ O site www.zenrep.com.br não mede visitas nem cliques que levam ao app. O app w
 
 1. WHILE a categoria "Análise" não está aceita, the site SHALL não baixar o SDK do Analytics, não fazer requisição ao Google e não gravar cookie `_ga*`.
 2. WHEN "Análise" passa a aceita THEN the site SHALL ligar o GA4 e enviar um `page_view` da página atual.
-3. WHILE a coleta está ligada, WHEN o caminho da URL muda the site SHALL enviar um único `page_view` com `page_location` cuja query string mantém somente os parâmetros `utm_*`.
+3. WHILE a coleta está ligada, WHEN o caminho da URL muda the site SHALL enviar um único `page_view`, e todo evento enviado, inclusive os automáticos, SHALL levar `page_location` e `page_referrer` cuja query string mantém somente os parâmetros `utm_*`.
 4. WHILE a coleta está ligada, WHEN o visitante clica em um link de loja the site SHALL enviar `store_click` com `store` igual a `app_store` ou `google_play`.
 5. WHILE a coleta está ligada, WHEN o visitante clica em "Experimente na Web" the site SHALL enviar `web_app_click`.
 6. The site SHALL gravar os cookies `_ga*` somente no host atual.

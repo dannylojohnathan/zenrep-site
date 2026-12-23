@@ -6,6 +6,7 @@ const sdk = vi.hoisted(() => ({
   initializeAnalytics: vi.fn(() => ({ kind: "analytics" })),
   setAnalyticsCollectionEnabled: vi.fn(),
   logEvent: vi.fn(),
+  setDefaultEventParameters: vi.fn(),
   setUserId: vi.fn(),
   getApps: vi.fn(() => []),
   initializeApp: vi.fn(() => ({ kind: "app" })),
@@ -22,6 +23,7 @@ vi.mock("firebase/analytics", () => ({
   initializeAnalytics: sdk.initializeAnalytics,
   setAnalyticsCollectionEnabled: sdk.setAnalyticsCollectionEnabled,
   logEvent: sdk.logEvent,
+  setDefaultEventParameters: sdk.setDefaultEventParameters,
   setUserId: sdk.setUserId,
 }));
 vi.mock("firebase/installations", () => ({
@@ -69,6 +71,26 @@ describe("analytics client", () => {
     client.log(pageView);
     expect(sdk.logEvent).toHaveBeenCalledWith({ kind: "analytics" }, "page_view", pageView.params);
     expect(sdk.setUserId).not.toHaveBeenCalled();
+  });
+
+  it("filtra o endereço de todos os eventos antes de iniciar e a cada página", async () => {
+    window.history.replaceState(null, "", "/?email=a%40b.com&utm_source=insta&gclid=1#faq");
+    vi.spyOn(document, "referrer", "get").mockReturnValue("https://ex.com/p?token=segredo&utm_medium=cpc");
+    await client.enable();
+
+    expect(sdk.setDefaultEventParameters).toHaveBeenLastCalledWith({
+      page_location: `${location.origin}/?utm_source=insta`,
+      page_referrer: "https://ex.com/p?utm_medium=cpc",
+    });
+    expect(sdk.setDefaultEventParameters.mock.invocationCallOrder[0]).toBeLessThan(
+      sdk.initializeAnalytics.mock.invocationCallOrder[0],
+    );
+
+    window.history.replaceState(null, "", "/termos-de-uso?x=1");
+    expect(client.setPage()).toBe(`${location.origin}/termos-de-uso`);
+    expect(sdk.setDefaultEventParameters).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page_location: `${location.origin}/termos-de-uso` }),
+    );
   });
 
   it("ao desligar para a coleta, apaga os cookies _ga* e a instalação", async () => {

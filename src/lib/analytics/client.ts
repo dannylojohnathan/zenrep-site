@@ -30,6 +30,27 @@ function setGaDisabled(measurementId: string, disabled: boolean) {
   (window as unknown as Record<string, boolean>)[`ga-disable-${measurementId}`] = disabled;
 }
 
+/** Endereço sem query string, exceto os `utm_*` que dizem de onde veio a visita. */
+function clean(address: string) {
+  if (!address) return "";
+  const url = new URL(address);
+  const utm = [...url.searchParams].filter(([key]) => key.startsWith("utm_"));
+  const query = utm.length ? `?${new URLSearchParams(utm)}` : "";
+  return `${url.origin}${url.pathname}${query}`;
+}
+
+const currentPage = () => ({
+  page_location: clean(window.location.href),
+  page_referrer: clean(document.referrer),
+});
+
+/** Vale para todo evento, também os que o gtag envia sozinho. Chame a cada mudança de página. */
+export function setPage() {
+  const page = currentPage();
+  if (collecting) sdk?.setDefaultEventParameters(page);
+  return page.page_location;
+}
+
 /** Só os cookies deste host: os do app web, no domínio dele, ficam. */
 function clearGaCookies() {
   for (const item of document.cookie.split("; ")) {
@@ -50,6 +71,8 @@ export async function enable(): Promise<boolean> {
     sdk = loaded;
     setGaDisabled(config.measurementId, false);
     app ??= loaded.getApps()[0] ?? loaded.initializeApp(config);
+    // Antes de iniciar: o primeiro evento já sai com o endereço filtrado.
+    loaded.setDefaultEventParameters(currentPage());
     analytics ??= loaded.initializeAnalytics(app, {
       config: {
         send_page_view: false,
