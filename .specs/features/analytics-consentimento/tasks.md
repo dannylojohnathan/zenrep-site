@@ -97,7 +97,7 @@ T6 → T8
 
 **Done when**:
 
-- [ ] Cobre ANL AC 1, 2, 6, 7, 8, 9, 10, 11
+- [x] Cobre ANL AC 1, 2, 6, 7, 8, 9, 10, 11
 
 **Tests**: unit
 **Gate**: quick
