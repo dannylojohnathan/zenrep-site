@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PreferencesButton } from "@/components/consent/PreferencesButton";
 import { siteConfig } from "@/content/site";
 import { Icon } from "@/components/ui/Icons";
 
@@ -28,6 +29,7 @@ export function SiteFooter() {
               {label}
             </Link>
           ))}
+          <PreferencesButton />
         </nav>
         <p className="fine">zenrep.com.br · As telas mostram dados de demonstração.</p>
       </div>

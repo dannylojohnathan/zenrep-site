@@ -113,7 +113,7 @@ T6 → T8
 
 **Done when**:
 
-- [ ] Cobre CNS AC 1 a 4 e 9 a 11 e Política AC 2
+- [x] Cobre CNS AC 1 a 4 e 9 a 11 e Política AC 2
 
 **Tests**: unit
 **Gate**: quick
