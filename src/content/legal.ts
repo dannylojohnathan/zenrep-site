@@ -217,7 +217,7 @@ export const termsOfUseContent: LegalDocumentContent = {
             },
             {
               kind: "paragraph",
-              text: "Analisamos as denúncias em até 24 horas. Quem foi denunciado não é informado sobre quem denunciou. Você também pode denunciar, inclusive sem ter conta, por suporte@zenrep.com.br.",
+              text: "Analisamos as denúncias em até 48 horas. Quem foi denunciado não é informado sobre quem denunciou. Você também pode denunciar, inclusive sem ter conta, por suporte@zenrep.com.br.",
             },
             {
               kind: "paragraph",
