@@ -1,44 +1,50 @@
-import { Plus } from "lucide-react";
-import { faqItems } from "@/content/faq";
-import { Container } from "@/components/layout/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { JsonLd } from "@/lib/seo/JsonLd";
+import { Icon } from "@/components/ui/Icons";
 
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqItems.map((faqItem) => ({
-    "@type": "Question",
-    name: faqItem.question,
-    acceptedAnswer: { "@type": "Answer", text: faqItem.answer },
-  })),
-};
+const questions = [
+  {
+    question: "O ZenRep é gratuito?",
+    answer:
+      "Sim. Check-ins, treinos guiados, ranking e conquistas são gratuitos. A versão gratuita exibe anúncios, e haverá uma assinatura opcional para quem preferir usar sem publicidade.",
+  },
+  {
+    question: "Quando o app será lançado?",
+    answer:
+      "Estamos preparando a chegada à App Store e ao Google Play. O lançamento começa por Patos, na Paraíba, e depois segue para o resto do Brasil.",
+  },
+  {
+    question: "Sou iniciante. Serve para mim?",
+    answer:
+      "Serve. O ZenRep valoriza a constância: aparecer para treinar já conta pontos, seja qual for o seu nível. Você pode começar salvando um treino da comunidade.",
+  },
+  {
+    question: "Vou poder desafiar quem não tem o app?",
+    answer:
+      "Vai, quando os desafios em grupo chegarem. O link de convite leva a pessoa até a loja de apps e, depois do cadastro, ela entra direto no seu desafio.",
+  },
+  {
+    question: "Quem verá os stories do desafio?",
+    answer:
+      "Só os participantes do grupo, por 24 horas. Os stories chegam junto com os desafios, são opcionais e não alteram check-ins nem classificação.",
+  },
+];
 
 export function Faq() {
   return (
-    <section aria-labelledby="faq-titulo" className="border-t border-edge">
-      <JsonLd data={faqJsonLd} />
-      <Container className="grid gap-10 py-16 md:grid-cols-[1fr_1.5fr] md:gap-16 md:py-28">
-        <div className="flex flex-col gap-4 md:sticky md:top-28 md:self-start">
-          <Eyebrow>Dúvidas</Eyebrow>
-          <SectionHeading id="faq-titulo">Perguntas comuns</SectionHeading>
-          <p className="m-0 text-base leading-6 text-content-soft">O básico para começar a treinar hoje.</p>
-        </div>
-        <div className="border-t border-edge">
-          {faqItems.map((faqItem, faqIndex) => (
-            <details key={faqItem.question} open={faqIndex === 0} className="group border-b border-edge">
-              <summary className="flex items-center justify-between gap-4 py-5 text-base font-semibold tracking-[-0.01em] md:text-lg">
-                {faqItem.question}
-                <span className="flex size-9 flex-none items-center justify-center rounded-full bg-surface-muted text-brand transition-transform group-open:rotate-45">
-                  <Plus size={18} aria-hidden="true" />
-                </span>
+    <section className="sec faq" id="perguntas">
+      <div className="w">
+        <h2>Perguntas frequentes</h2>
+        <div>
+          {questions.map(({ question, answer }, index) => (
+            <details key={question} open={index === 0}>
+              <summary>
+                {question}
+                <Icon name="plus" />
               </summary>
-              <p className="m-0 pr-12 pb-6 text-base leading-[25px] text-content-soft">{faqItem.answer}</p>
+              <p>{answer}</p>
             </details>
           ))}
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
