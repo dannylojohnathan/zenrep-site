@@ -22,8 +22,8 @@ let sdk: Awaited<ReturnType<typeof loadSdk>> | undefined;
 let app: FirebaseApp | undefined;
 let analytics: Analytics | undefined;
 let collecting = false;
-/** O SDK já pode ter registrado uma instalação nesta página. */
-let installed = false;
+/** Registro da instalação pedido por esta página; `undefined` se não há o que apagar. */
+let registration: Promise<unknown> | undefined;
 /** Um `enable` que termina depois de um `disable` não liga nada. */
 let generation = 0;
 
@@ -38,7 +38,8 @@ function clean(address: string) {
   const url = new URL(address);
   const utm = [...url.searchParams].filter(([key]) => key.startsWith("utm_"));
   const query = utm.length ? `?${new URLSearchParams(utm)}` : "";
-  return `${url.origin}${url.pathname}${query}`;
+  // Não usa `origin`: fora de http (ex.: `android-app://`) ele é "null".
+  return `${url.protocol}//${url.host}${url.pathname}${query}`;
 }
 
 const currentPage = () => ({
@@ -68,12 +69,17 @@ function deleteLocalInstallation() {
   globalThis.indexedDB?.deleteDatabase("firebase-installations-database");
 }
 
-async function removeInstallation(sdkLoaded: NonNullable<typeof sdk>, from: FirebaseApp, mine: number) {
+async function removeInstallation(
+  sdkLoaded: NonNullable<typeof sdk>,
+  from: FirebaseApp,
+  registered: Promise<unknown>,
+  mine: number,
+) {
   try {
-    const installations = sdkLoaded.getInstallations(from);
-    // Com o registro ainda pendente a exclusão falha: espera ele terminar.
-    await sdkLoaded.getToken(installations);
-    if (mine === generation) await sdkLoaded.deleteInstallations(installations);
+    // Com o registro pendente a exclusão falha. Pedir um token aqui registraria de novo
+    // o que outra aba já apagou: espera o pedido feito ao ligar.
+    await registered;
+    if (mine === generation) await sdkLoaded.deleteInstallations(sdkLoaded.getInstallations(from));
   } catch {
     deleteLocalInstallation();
   }
@@ -102,7 +108,8 @@ export async function enable(): Promise<boolean> {
     });
     loaded.setAnalyticsCollectionEnabled(analytics, true);
     collecting = true;
-    installed = true;
+    registration = loaded.getToken(loaded.getInstallations(app));
+    registration.catch(() => {});
     return true;
   } catch {
     return false;
@@ -116,8 +123,8 @@ export function disable() {
   if (sdk && app && analytics && config) {
     setGaDisabled(config.measurementId, true);
     sdk.setAnalyticsCollectionEnabled(analytics, false);
-    if (installed) void removeInstallation(sdk, app, generation);
-    installed = false;
+    if (registration) void removeInstallation(sdk, app, registration, generation);
+    registration = undefined;
   } else {
     // Recarga sem escolha válida: pode ter sobrado o identificador de uma visita anterior.
     deleteLocalInstallation();

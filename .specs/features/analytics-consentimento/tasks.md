@@ -41,7 +41,7 @@ T6 → T8
 ### Phase 3: Correções da verificação
 
 ```
-T6 → T9 → T10 → T11 → T12
+T6 → T9 → T10 → T11 → T12 → T13
 ```
 
 ## Task Breakdown
@@ -239,3 +239,18 @@ T6 → T9 → T10 → T11 → T12
 
 ---
 
+### T13: Revogação em duas abas e origem de app Android
+
+**What**: Não registrar instalação nova ao revogar (correção da verificação)
+**Where**: `src/lib/analytics/client.ts`
+**Depends on**: T12
+**Requirement**: ANL-01
+
+**Done when**:
+
+- [x] Teste falha sem a correção e passa com ela
+
+**Tests**: unit
+**Gate**: build
+
+---

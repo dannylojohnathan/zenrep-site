@@ -129,6 +129,33 @@ describe("analytics client", () => {
     await vi.waitFor(() => expect(sdk.deleteInstallations).toHaveBeenCalledOnce());
   });
 
+  it("revogar não pede token novo, para não registrar de novo o que outra aba apagou", async () => {
+    await client.enable();
+    sdk.getToken.mockClear();
+    client.disable();
+    await vi.waitFor(() => expect(sdk.deleteInstallations).toHaveBeenCalledOnce());
+    expect(sdk.getToken).not.toHaveBeenCalled();
+  });
+
+  it("aceitar de novo com a exclusão ainda esperando o registro não apaga a instalação", async () => {
+    let register: (token: string) => void = () => {};
+    sdk.getToken.mockReturnValueOnce(new Promise<string>((resolve) => (register = resolve)));
+    await client.enable();
+    client.disable();
+    await client.enable();
+    register("token");
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(sdk.deleteInstallations).not.toHaveBeenCalled();
+  });
+
+  it("mantém a origem de um app Android", async () => {
+    vi.spyOn(document, "referrer", "get").mockReturnValue("android-app://com.exemplo.app/?x=1");
+    await client.enable();
+    expect(sdk.setDefaultEventParameters).toHaveBeenLastCalledWith(
+      expect.objectContaining({ page_referrer: "android-app://com.exemplo.app/" }),
+    );
+  });
+
   it("sem conexão, apaga o identificador guardado no navegador", async () => {
     sdk.getToken.mockRejectedValueOnce(new Error("offline"));
     await client.enable();
