@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "ZenRep",
-  // Trocar pelo domínio real no deploy.
-  url: "https://zenrep.app",
+  // Domínio oficial: base da URL canônica, do sitemap, do robots e do compartilhamento.
+  url: "https://www.zenrep.com.br",
   webAppUrl: "https://app.zenrep.com.br",
   // Quando o app estiver nas lojas, cole os links aqui: os botões deixam de mostrar "Em breve".
   stores: { appStore: "", googlePlay: "" },
