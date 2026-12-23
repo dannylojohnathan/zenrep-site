@@ -49,7 +49,7 @@ T6 → T8
 
 **Done when**:
 
-- [ ] `npm test` roda e sai com código 0
+- [x] `npm test` roda e sai com código 0
 
 **Tests**: none
 **Gate**: build
