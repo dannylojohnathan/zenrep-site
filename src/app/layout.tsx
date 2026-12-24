@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Sora } from "next/font/google";
+import { AnalyticsBridge } from "@/components/consent/AnalyticsBridge";
+import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { IconSprite } from "@/components/ui/Icons";
@@ -82,6 +84,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteHeader />
         <main id="conteudo">{children}</main>
         <SiteFooter />
+        <ConsentBanner />
+        <AnalyticsBridge />
       </body>
     </html>
   );

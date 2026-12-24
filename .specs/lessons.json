@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "promote_threshold": 2,
+  "window_days": 45,
+  "quarantine_threshold": 2,
+  "next_id": 9,
+  "lessons": [
+    {
+      "id": "L-001",
+      "key": "ac_gap::set url sanitization as an analytics sdk default so custom and automatic events never send the raw address",
+      "text": "Set URL sanitization as an analytics SDK default so custom and automatic events never send the raw address",
+      "signal": "ac_gap",
+      "scope": "analytics",
+      "status": "candidate",
+      "features": [
+        "analytics-consentimento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "src/components/consent/AnalyticsBridge.tsx:54 Medir AC 8 (analytics)"
+      ],
+      "created": "2026-12-23T20:54:22Z",
+      "last_seen": "2026-12-23T20:54:22Z"
+    },
+    {
+      "id": "L-002",
+      "key": "ac_gap::verify revocation erases stored identifiers when the sdk is still initializing or was never loaded on this page",
+      "text": "Verify revocation erases stored identifiers when the SDK is still initializing or was never loaded on this page",
+      "signal": "ac_gap",
+      "scope": "analytics",
+      "status": "candidate",
+      "features": [
+        "analytics-consentimento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "src/lib/analytics/client.ts:75 Medir AC 9 (analytics)"
+      ],
+      "created": "2026-12-23T20:54:22Z",
+      "last_seen": "2026-12-23T20:54:22Z"
+    },
+    {
+      "id": "L-003",
+      "key": "surviving_mutant::test that components required by an acceptance criterion are mounted in the layout",
+      "text": "Test that components required by an acceptance criterion are mounted in the layout",
+      "signal": "surviving_mutant",
+      "scope": "components",
+      "status": "candidate",
+      "features": [
+        "analytics-consentimento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md mutants 9-11 (components)"
+      ],
+      "created": "2026-12-23T20:54:22Z",
+      "last_seen": "2026-12-23T20:54:22Z"
+    },
+    {
+      "id": "L-004",
+      "key": "spec_precision_gap::state data minimization criteria for every outgoing event not only one event type",
+      "text": "State data minimization criteria for every outgoing event, not only one event type",
+      "signal": "spec_precision_gap",
+      "scope": "spec",
+      "status": "candidate",
+      "features": [
+        "analytics-consentimento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md Medir AC 3 (spec)"
+      ],
+      "created": "2026-12-23T20:54:22Z",
+      "last_seen": "2026-12-23T20:54:22Z"
+    },
+    {
+      "id": "L-005",
+      "key": "surviving_mutant::test re entry paths such as re accept after revoke and every event used to re read persisted state",
+      "text": "Test re-entry paths such as re-accept after revoke and every event used to re-read persisted state",
+      "signal": "surviving_mutant",
+      "scope": "consent",
+      "status": "candidate",
+      "features": [
+        "analytics-consentimento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md mutants 7-8 (consent)"
+      ],
+      "created": "2026-12-23T20:54:25Z",
+      "last_seen": "2026-12-23T20:54:25Z"
+    },
+    {
+      "id": "L-006",
+      "key": "ac_gap::cleanup on revocation must not call apis that create identifiers or contact the server when another tab already removed them",
+      "text": "Cleanup on revocation must not call APIs that create identifiers or contact the server when another tab already removed them",
+      "signal": "ac_gap",
+      "scope": "analytics",
+      "status": "candidate",
+      "features": [
+        "analytics-consentimento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "src/lib/analytics/client.ts:75 Medir AC 1 (analytics)"
+      ],
+      "created": "2026-12-23T21:04:26Z",
+      "last_seen": "2026-12-23T21:04:26Z"
+    },
+    {
+      "id": "L-007",
+      "key": "surviving_mutant::test the opposite user action arriving while an asynchronous cleanup is still pending",
+      "text": "Test the opposite user action arriving while an asynchronous cleanup is still pending",
+      "signal": "surviving_mutant",
+      "scope": "consent",
+      "status": "candidate",
+      "features": [
+        "analytics-consentimento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "validation.md mutant 18 (consent)"
+      ],
+      "created": "2026-12-23T21:04:26Z",
+      "last_seen": "2026-12-23T21:04:26Z"
+    },
+    {
+      "id": "L-008",
+      "key": "ac_gap::verify browser storage deletion with another tab or the same page still holding the database open",
+      "text": "Verify browser storage deletion with another tab or the same page still holding the database open",
+      "signal": "ac_gap",
+      "scope": "analytics",
+      "status": "candidate",
+      "features": [
+        "analytics-consentimento"
+      ],
+      "recurrence": 1,
+      "harmful": 0,
+      "evidence": [
+        "src/lib/analytics/client.ts:69 Medir AC 2 e AC 9 (analytics)"
+      ],
+      "created": "2026-12-23T21:20:10Z",
+      "last_seen": "2026-12-23T21:20:10Z"
+    }
+  ]
+}

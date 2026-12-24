@@ -335,7 +335,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
   eyebrow: "documento legal",
   title: "Política de Privacidade",
   lastUpdated: "23 de dezembro de 2026",
-  version: "Versão 1.3 · Dezembro 2026",
+  version: "Versão 1.4 · Dezembro 2026",
   intro: [{ kind: "paragraph", text: LGPD_REFERENCE }],
   sections: [
     {
@@ -474,7 +474,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
               items: [
                 "Serviços de hospedagem e armazenamento em nuvem.",
                 "Serviço de envio de e-mails.",
-                "Google (Firebase e Google Analytics), para análise de uso. O Google Analytics só é ativado depois que você aceita o uso de cookies de análise, e o identificador da sua conta é enviado a ele nesse caso.",
+                "Google (Firebase e Google Analytics), para análise de uso. O Google Analytics só é ativado depois que você aceita o uso de cookies de análise. No app, o identificador da sua conta é enviado a ele nesse caso; no site www.zenrep.com.br, não há identificação do visitante.",
                 "Apple, para login com Apple e envio de notificações."
               ]
             },
@@ -565,6 +565,24 @@ export const privacyPolicyContent: LegalDocumentContent = {
             {
               kind: "paragraph",
               text: "Você pode desligar a análise a qualquer momento em Configurações → Privacidade no app. Também pode desabilitar cookies nas configurações do navegador, mas isso pode afetar a funcionalidade da plataforma."
+            },
+            { kind: "paragraph", text: "No site www.zenrep.com.br (sem login)" },
+            {
+              kind: "paragraph",
+              text: "O Google Analytics só é carregado se você aceitar os cookies de análise. A finalidade é entender como o site é usado e se ele leva pessoas ao app. A base legal é o consentimento (LGPD, art. 7º, I)."
+            },
+            {
+              kind: "list",
+              items: [
+                "Dados coletados: páginas visitadas, cliques nos links que levam ao app e em links externos, rolagem da página, origem da visita (incluindo parâmetros de campanha), dados do navegador e do aparelho, localização aproximada, um identificador aleatório em cookie e um identificador de instalação do Firebase guardado no navegador.",
+                "Não enviamos seu nome, e-mail nem qualquer texto que você digite.",
+                "O Google trata esses dados em nosso nome e pode processá-los em servidores fora do Brasil (LGPD, art. 33).",
+                "Sua escolha fica guardada em um cookie no seu navegador por 12 meses. Os cookies de análise também duram até 12 meses, e os dados no Google Analytics são mantidos por até 14 meses."
+              ]
+            },
+            {
+              kind: "paragraph",
+              text: "Para mudar de ideia, use \"Preferências de cookies\" no rodapé do site. A revogação interrompe a coleta e apaga os cookies de análise e esse identificador de instalação, mas não apaga o que já foi enviado. Você pode pedir a exclusão por privacidade@zenrep.com.br. Como o site não identifica o visitante, pode não ser possível localizar os seus dados."
             }
           ]
         },

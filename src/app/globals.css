@@ -80,6 +80,13 @@ footer{background:var(--app);padding-block:52px;color:var(--txt2);font-size:15px
 @media(max-width:980px){.nav .off{min-height:50px;font-size:17px}}
 footer nav .off{display:flex;align-items:center;min-height:44px}
 article a{color:var(--menta)}
+
+/* Consentimento de cookies: o aviso gruda no rodapé da janela sem cobrir o fim da página */
+.ck{position:sticky;bottom:0;z-index:30;background:var(--fundo);border-top:1px solid var(--line2);padding-block:18px;font-size:15px}.ck .w{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}.ck p{max-width:44em}.ck a{color:var(--menta)}
+.ck .acts,.cks .acts{display:flex;flex-wrap:wrap;gap:10px}.ck .btn,.cks .btn{min-height:44px;font-size:15px}
+.cks{width:min(520px,100% - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:24px;border:1px solid var(--line2);border-radius:20px;background:var(--card);color:var(--txt)}.cks::backdrop{background:rgba(4,20,16,.7)}.cks h2{font-size:22px;margin-bottom:8px}
+.cks label{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px;color:var(--txt2)}.cks label b{display:block;color:var(--txt)}.cks input{width:20px;height:20px;margin-top:2px;accent-color:var(--menta);flex:none}.cks .acts{margin-top:20px}
+.ckl{min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.ckl:hover{color:var(--txt)}
 }
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
