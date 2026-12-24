@@ -9,7 +9,7 @@ const questions = [
   {
     question: "Quando o app será lançado?",
     answer:
-      "Estamos preparando a chegada à App Store e ao Google Play. O lançamento começa por Patos, na Paraíba, e depois segue para o resto do Brasil.",
+      "Estamos preparando a chegada à App Store e ao Google Play. O lançamento será para o Brasil inteiro.",
   },
   {
     question: "Sou iniciante. Serve para mim?",
