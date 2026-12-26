@@ -23,6 +23,6 @@ describe("Política de Privacidade: visitante do site", () => {
   });
 
   it("sai como versão nova", () => {
-    expect(privacyPolicyContent.version).toBe("Versão 1.4 · Dezembro 2026");
+    expect(privacyPolicyContent.version).toBe("Versão 1.5 · Dezembro 2026");
   });
 });
