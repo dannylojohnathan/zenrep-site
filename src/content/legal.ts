@@ -35,8 +35,8 @@ export interface LegalDocumentContent {
 
 const LGPD_REFERENCE =
   "Conforme Lei Geral de Proteção de Dados (LGPD) — Lei nº 13.709/2018";
-const TERMS_LAST_UPDATED = "23 de dezembro de 2026";
-const TERMS_VERSION = "Versão 1.1 · Dezembro 2026";
+const TERMS_LAST_UPDATED = "26 de dezembro de 2026";
+const TERMS_VERSION = "Versão 1.2 · Dezembro 2026";
 
 export const termsOfUseContent: LegalDocumentContent = {
   eyebrow: "documento legal",
@@ -79,6 +79,10 @@ export const termsOfUseContent: LegalDocumentContent = {
                 "Não estar proibido por lei de usar os serviços.",
                 "Aceitar os termos de forma voluntária e consciente.",
               ],
+            },
+            {
+              kind: "paragraph",
+              text: "Podemos confirmar sua idade pela data de nascimento informada e pela faixa etária fornecida pela loja de aplicativos ou pelo sistema do seu aparelho.",
             },
             {
               kind: "paragraph",
@@ -334,8 +338,8 @@ export const termsOfUseContent: LegalDocumentContent = {
 export const privacyPolicyContent: LegalDocumentContent = {
   eyebrow: "documento legal",
   title: "Política de Privacidade",
-  lastUpdated: "23 de dezembro de 2026",
-  version: "Versão 1.4 · Dezembro 2026",
+  lastUpdated: "26 de dezembro de 2026",
+  version: "Versão 1.5 · Dezembro 2026",
   intro: [{ kind: "paragraph", text: LGPD_REFERENCE }],
   sections: [
     {
@@ -378,12 +382,19 @@ export const privacyPolicyContent: LegalDocumentContent = {
                 "Nome completo",
                 "Endereço de email",
                 "Data de nascimento (obrigatória).",
+                "Faixa etária informada pela loja de aplicativos ou pelo sistema do aparelho, quando disponível.",
                 "Foto de perfil.",
                 "Dados de login com Google ou Apple, quando você optar por esse método."
               ]
             },
             { kind: "paragraph", text: "b) Dados Físicos" },
-            { kind: "list", items: ["Altura (em cm).", "Peso (em kg)."] },
+            {
+              kind: "list",
+              items: [
+                "Altura (em cm), obrigatória. Usamos a altura para estimar de forma aproximada as calorias gastas nos treinos e orientar seu progresso.",
+                "Peso (em kg)."
+              ]
+            },
             { kind: "paragraph", text: "c) Dados de Uso da Plataforma" },
             {
               kind: "list",
@@ -427,6 +438,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
             {
               kind: "list",
               items: [
+                "Execução de contrato, no caso da altura, necessária para a estimativa de calorias oferecida pelo app.",
                 "Consentimento informado.",
                 "Legítimo interesse em personalizar e melhorar os treinos."
               ]
@@ -447,6 +459,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
                 "Criar e manter sua conta na plataforma.",
                 "Confirmar que você tem 18 anos ou mais.",
                 "Personalizar programas de treino conforme seu perfil físico.",
+                "Estimar de forma aproximada as calorias gastas, para orientar seu progresso. A estimativa é apenas uma referência e não tem valor de avaliação médica ou nutricional.",
                 "Acompanhar seu progresso.",
                 "Enviar notificações sobre treinos e atualizações.",
                 "Melhorar algoritmos de recomendação.",
@@ -593,6 +606,10 @@ export const privacyPolicyContent: LegalDocumentContent = {
             {
               kind: "paragraph",
               text: "A ZenRep é destinada exclusivamente a maiores de 18 anos e não coleta intencionalmente dados de crianças e adolescentes. No cadastro, pedimos a data de nascimento e não criamos contas para menores de 18 anos. Se identificarmos uma conta de menor, ela será encerrada e os dados apagados, salvo o que a lei obrigar a guardar (LGPD, art. 16).",
+            },
+            {
+              kind: "paragraph",
+              text: "Usamos a data de nascimento e a faixa etária apenas para confirmar que você tem 18 anos ou mais. Se qualquer uma delas indicar menor de idade, a conta não será criada ou será suspensa.",
             },
             {
               kind: "paragraph",
