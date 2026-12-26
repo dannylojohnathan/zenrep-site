@@ -36,7 +36,7 @@ export interface LegalDocumentContent {
 const LGPD_REFERENCE =
   "Conforme Lei Geral de Proteção de Dados (LGPD) — Lei nº 13.709/2018";
 const TERMS_LAST_UPDATED = "26 de dezembro de 2026";
-const TERMS_VERSION = "Versão 1.2 · Dezembro 2026";
+const TERMS_VERSION = "Versão 1.5 · Dezembro 2026";
 
 export const termsOfUseContent: LegalDocumentContent = {
   eyebrow: "documento legal",
