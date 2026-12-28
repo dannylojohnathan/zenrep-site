@@ -18,6 +18,8 @@ export const siteConfig = {
     { label: "Perguntas", href: "/#perguntas" },
     { label: "Blog", href: null },
   ],
+  // Endereço e página informados na App Store e no Google Play: não mude a rota sem atualizar as lojas.
+  support: { label: "Suporte", href: "/suporte", email: "suporte@zenrep.com.br" },
   legalLinks: [
     { label: "Termos de uso", href: "/termos-de-uso" },
     { label: "Privacidade", href: "/politica-de-privacidade" },

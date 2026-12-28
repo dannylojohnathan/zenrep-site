@@ -24,6 +24,7 @@ export function SiteFooter() {
               </span>
             ),
           )}
+          <Link href={siteConfig.support.href}>{siteConfig.support.label}</Link>
           {siteConfig.legalLinks.map(({ label, href }) => (
             <Link key={label} href={href} target="_blank">
               {label}
