@@ -553,7 +553,7 @@ export const privacyPolicyContent: LegalDocumentContent = {
                 "Dados da conta: enquanto sua conta estiver ativa. Ao excluir a conta, os dados são apagados na hora, exceto os casos listados abaixo.",
                 "Dados de Uso: enquanto sua conta estiver ativa.",
                 "Registros de Consentimento: mantidos conforme exigido por lei (até 5 anos).",
-                "Cópias de segurança (backups): podem manter dados excluídos por um prazo limitado, até serem substituídas. [A CONFIRMAR: prazo de rotação dos backups]"
+                "Cópias de segurança (backups): podem manter dados excluídos por até 30 dias, até serem substituídas."
               ]
             },
             {
